@@ -1,0 +1,9 @@
+Uniform resampling: 21165 class/sample tests, 12256 realized, 283816530 words counted
+Repeated observations: 10710, contradictory samples: 5355, min success: 6050/6561
+Unseen-label pairs: 58816 oriented mask/word tests
+Sharp delayed-leaf instances with before/at/observed checks: 144
+Block classes: 64, VC=1, Littlestone=2, pairs: 5212, queries: 192, single deletions: 144
+Exact empirical optimization: 77504 cases, 285 strict gaps, 11 at the bound, max gap: 1/2
+Integer VC tail inequalities: 57600
+Fixed learner: 3072 distinct trigger lengths, 48 exact lower and 4848 upper checks
+All exact checks passed.

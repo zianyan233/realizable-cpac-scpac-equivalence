@@ -1,0 +1,42 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679
+✔ [925/931] Built Realizable.Search (1.2s)
+✔ [926/931] Built Realizable.Empirical (1.1s)
+✔ [927/931] Built Realizable.Total (1.2s)
+✔ [928/931] Built Realizable.Lower (1.6s)
+✔ [929/931] Built Realizable.Stars (1.8s)
+ℹ [930/931] Built Realizable (1.9s)
+info: Realizable.lean:8:0: 'Realizable.coded' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Realizable.lean:9:0: 'Realizable.select_partrec' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Realizable.lean:10:0: 'Realizable.translator' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Realizable.lean:11:0: 'Realizable.compile_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Realizable.lean:12:0: 'Realizable.compile' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Realizable.lean:13:0: 'Realizable.words_length' depends on axioms: [propext]
+info: Realizable.lean:14:0: 'Realizable.hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Realizable.lean:15:0: 'Realizable.upgrade' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Realizable.lean:16:0: 'Realizable.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Realizable.lean:17:0: 'Realizable.finite_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Realizable.lean:18:0: 'Realizable.decision' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Realizable.lean:19:0: 'Realizable.Stars.test_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Realizable.lean:20:0: 'Realizable.Stars.low_vc' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Realizable.lean:21:0: 'Realizable.Stars.varies' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Realizable.lean:22:0: 'Realizable.Stars.hard_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Realizable.lean:23:0: 'Realizable.Stars.no_total_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (931 jobs).
+'Realizable.coded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Realizable.select_partrec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Realizable.translator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Realizable.compile_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Realizable.compile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Realizable.words_length' depends on axioms: [propext]
+'Realizable.hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Realizable.upgrade' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Realizable.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Realizable.finite_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Realizable.decision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Realizable.Stars.test_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Realizable.Stars.low_vc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Realizable.Stars.varies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Realizable.Stars.hard_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Realizable.Stars.no_total_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked 16 axiom reports. Only standard axioms occurred.

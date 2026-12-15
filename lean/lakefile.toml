@@ -1,0 +1,11 @@
+name = "proper-realizable-cpac"
+version = "1.0.0"
+defaultTargets = ["Realizable"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.35.0"
+
+[[lean_lib]]
+name = "Realizable"

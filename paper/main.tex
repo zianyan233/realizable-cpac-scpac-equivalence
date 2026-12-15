@@ -1,0 +1,235 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.08in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,xcolor}
+\usepackage[colorlinks=true,allcolors=blue!48!black]{hyperref}
+\hypersetup{pdftitle={Proper realizable computable PAC learning},pdfauthor={Yuanhongde Wang}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\tr}{\mathcal S_{\HH}}
+\newcommand{\vc}{\operatorname{VC}}
+\newcommand{\err}{L}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dom}{\operatorname{dom}}
+\newcommand{\img}{\operatorname{im}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\code}[1]{\texttt{#1}}
+\setlength{\emergencystretch}{1.2em}
+\title{\vspace{-2.5em}\bfseries Proper realizable computable PAC learning}
+\author{Yuanhongde Wang\\[-1pt]\small\href{https://orcid.org/0009-0002-0915-1481}{ORCID 0009-0002-0915-1481}}
+\date{\small Independent preprint \quad 15 December 2026\vspace{-1.0em}}
+\begin{document}
+\maketitle
+\begin{abstract}
+A proper computable PAC learner in the realizable setting can always be replaced by one with a computable sample bound. This answers Kattermann and Krapp's COLT 2026 Remark 21. The program transformation is computable. Extracting a numerical bound uniformly from the original index has the power of the halting set. Equivalence can fail if the learner must remain fixed or must halt on every input. For the latter separation we give decidable families of two-element supports with VC dimension one and Littlestone dimension two.
+\end{abstract}
+
+\section{The question and the answer}
+
+Let $X=\N$ or another nonempty effectively coded countable domain, and let $\HH$ be a nonempty set of maps $X\to\{0,1\}$. A sample is a nonempty finite list of labeled points. Write $\tr$ for the samples fitted by some member of $\HH$. For a distribution $D$ on labeled points, $\err_D(h)=\Pr_D[h(x)\ne y]$. Write $\err_S$ for loss under the empirical distribution of $S$, counting repeats. A distribution is realizable if some $h\in\HH$ has zero loss.
+
+We use Definitions 1, 2 and 6 of Kattermann and Krapp \cite{KK}. A proper realizable computable learner $A$ is a partial algorithm halting on every $S\in\tr$. Whenever it halts it must output a program for a total function in $\HH$, including on inputs outside $\tr$. We use $A(S)$ for the resulting function. A sample bound $M$ guarantees, for every realizable $D$, positive integers $a,b$, and every positive $m\ge M(a,b)$,
+\begin{equation}\label{eq:pac}
+  \Pr_{S\sim D^m}\big[\err_D(A(S))\le 1/a\big]\ \ge\ 1-1/b .
+\end{equation}
+The sample is realizable almost surely. Proper realizable CPAC learnability requires such $A,M$. Strong learnability (SCPAC) also requires $M$ to be computable. The class may contain uncomputable hypotheses.
+
+In \cite[Proposition 20]{KK} the two notions coincide when each hypothesis is uniquely identified by finitely many labeled examples. Remark 21 on the same page asks whether equivalence persists without that hypothesis, in view of the agnostic separation in \cite[Theorem 14]{DR}. This is distinct from the two questions at the end of the proceedings paper, answered in Appendix C of \cite{KKv2}.
+
+\begin{theorem}[Answer to Remark 21]\label{th:main}
+For any $\HH$, the following are equivalent.
+\begin{enumerate}
+\setlength{\itemsep}{0pt}
+\item $\HH$ is properly realizably CPAC learnable.
+\item $\vc(\HH)<\infty$ and some partial computable proper learner $B$ with $\dom B=\tr$ fits its input whenever defined.
+\item $\HH$ is properly realizably SCPAC learnable.
+\end{enumerate}
+The program for $B$ is computable from a witness $A$ for (1) and returns only codes in the range of $A$. Any finite upper bound on $\vc(\HH)$ gives a computable sample bound for $B$.
+\end{theorem}
+
+\section{From finite success to exact consistency}
+
+\begin{lemma}[Finite resampling]\label{lem:hit}
+Suppose $A$ satisfies \eqref{eq:pac}. For $S\in\tr$ of length $k$ and every positive $m\ge M(k+1,2)$, at least half of the $k^m$ ordered resamples of length $m$ from the positions of $S$ give an output of $A$ fitting all of $S$.
+\end{lemma}
+\begin{proof}
+Use the uniform law on the positions of $S$ and push it forward to labeled points. Its loss is $\err_S$, and its samples are realized by any witness for $S$. Each position word has probability $k^{-m}$. A single missed position costs at least $1/k>1/(k+1)$. Thus success at the indicated parameters forces zero errors.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Assume (1). Finiteness of VC dimension follows from the ordinary realizable PAC lower bound. Indeed, take $m\ge\max(1,M(10,10))$. If $2m$ points are shattered, choose independent fair labels for those points and sample uniformly from them. At least $m$ points go unseen, and each unseen label remains fair conditional on the sample. Expected loss is at least $1/4$. For each labeling \eqref{eq:pac} bounds expected loss by $1/10+1/10$, a contradiction.
+
+On input $S$, try every nonempty training word $T$ by dovetailing the following computations. Run $A(T)$ and, upon receiving a code, evaluate it at all inputs in $S$. Return the first code passing every test. More explicitly, enumerate tuples consisting of $T$, a proposed code, a step budget for $A$ and a common step budget for the finitely many evaluations. Each check is finite. The program first waits for a successful decoding of a nonempty input sample, diverging on invalid encodings. No description of $\HH$, $M$ or its VC dimension enters the program.
+
+If $S$ is realizable, Lemma~\ref{lem:hit} supplies a successful $T$. All required evaluations halt, so finite budgets suffice. Conversely, a successful test gives a member of $\HH$ fitting $S$, by properness on the entire domain of $A$. This proves (2), including the range assertion. Even an enumeration restricted to resamples of $S$ would suffice.
+
+On its domain $B$ minimizes empirical loss. Thus (2) implies (3) directly by \cite[Corollary 15]{KK}. Lemma~\ref{lem:vc} below gives a quantitative proof. Condition (3) implies (1) by forgetting the computability of the bound.
+\end{proof}
+
+There is a second short proof of the forward implication within the source paper. Its Lemma 13 gives an effectively listable representation of the range of $A$, by enumerating halting outputs. Lemma 19 says the range fits every realized sample. Properness puts this range inside $\HH$, so it has finite VC dimension and exactly the same realized samples. Apply Corollary 15(2) of \cite{KK}. The unique identification assumption is useful if one wants every member of $\HH$ to occur in the range. Matching every \emph{finite restriction} suffices here.
+
+\begin{lemma}[A computable bound]\label{lem:vc}
+Suppose $\vc(\HH)\le d<\infty$. Every proper learner fitting every realized input satisfies \eqref{eq:pac} with bound $2ar$, where $r\ge4$ is the first integer satisfying
+\begin{equation}\label{eq:r}
+ 2b[5a(r+1)]^d\le 2^r,\qquad (r+2)^d\le 2(r+1)^d .
+\end{equation}
+\end{lemma}
+\begin{proof}
+For a realizable law and $m\ge8a$, take an independent second sample of size $m$. Conditional on the first, if the output has true loss $p>1/a$, its number of mistakes on the second sample has mean $mp$ and variance at most $mp$. By Chebyshev's inequality the probability it makes at least $m/(2a)$ mistakes there is at least $1-4/(mp)\ge1/2$. Hence failure probability is at most twice the probability that some $h\in\HH$ fits the first sample and makes at least $m/(2a)$ mistakes on the second.
+
+Independently swap the two observations in each corresponding pair with probability $1/2$. This preserves the joint law. Given the original $2m$ observations, there are at most $(2m+1)^d$ distinct mistake patterns by Sauer's lemma \cite{Sauer}, since toggling by the given labels preserves the number of patterns. Indeed, subsets of size at most $d$ admit encodings by increasing lists padded to length $d$ with a dummy symbol. A pattern with two mistakes in one pair cannot fit the first sample. Otherwise each mistake forces one distinct swap bit, so the conditional probability for a qualifying pattern is at most $2^{-m/(2a)}$. All events here are measurable on the countable sample space.
+
+Put $q=\lfloor m/(2a)\rfloor$. The union bound gives failure probability at most
+\[
+ 2(2m+1)^d 2^{-q}\le 2[5a(q+1)]^d2^{-q}.
+\]
+The search in \eqref{eq:r} terminates by exponential growth. The second inequality makes this last expression nonincreasing for $q\ge r$, since $(q+2)/(q+1)$ decreases. The first inequality finishes the proof.
+\end{proof}
+
+Computability of the bound here is existential for each class. There is no need to infer $d$ from an arbitrary learner index. A supplied bound on $d$ gives a single algorithm for the numerical bound.
+
+\begin{theorem}[Uniform cost of extracting a bound]\label{th:uniform}
+Fix $X=\N$. Given only a program index for a promised proper realizable CPAC learner, the halting set suffices to produce an ordinary program computing a sample bound for the transformed learner. Conversely, an oracle that uniformly gives even a single valid sample threshold at $(10,10)$ for \emph{some} learner of each promised class computes the halting set.
+\end{theorem}
+\begin{proof}
+The finite traces of the range equal those of the class, as shown above. For each positive $n$ the assertion that the range shatters some $n$ points is computably enumerable, uniformly in the input index and $n$. Search for a tuple of points and $2^n$ halting learner computations, with their evaluations witnessing the respective labelings. The halting set decides this search. Stop at the first negative answer and use $d=n-1$ in Lemma~\ref{lem:vc}.
+
+Conversely, from a machine index $e$ construct the following total learner. At length $m$ run machine $e$ on zero for $m$ steps. Until a halt is seen return the constant zero. If it halts at positive step $t$, output the indicator of the subset of $\{0,\ldots,2t-1\}$ seen with label one. The promised class is the singleton zero class if the machine never halts, and otherwise consists of all indicators on that initial segment, extended by zero. All answers are proper, and in the halting case the learner is consistent on realizable samples from length $t$ onwards. In either case the promise holds. The range is the entire class, since one can pad any desired list of positives with negative examples outside the segment.
+
+If a halt occurs, the class shatters $2t$ points, so the lower bound in the proof of Theorem~\ref{th:main} excludes any threshold at most $t$, for every learner. Simulating through the returned threshold therefore decides halting. In particular this obstruction applies even to finite classes and promised total inputs.
+\end{proof}
+
+\newpage
+\section{What if the learner must stay fixed?}\label{sec:fixed}
+
+A \emph{rate} for a learner is any function $M$ satisfying \eqref{eq:pac}, with no minimality requirement. We say a rate computes a set if a Turing machine with access to its values decides membership in the set. A computably enumerable set $W\subseteq\N$ has a computable stage predicate $P(e,t)$ that holds exactly at the first stage $t$ at which $e$ appears, if it ever does.
+
+\begin{theorem}\label{th:fixed}
+Let $|X|\ge2$ and $|\HH|\ge2$, and suppose $\HH$ satisfies Theorem~\ref{th:main}. For every computably enumerable $W$ there is a proper realizable computable PAC learner for $\HH$ such that every rate computes $W$ and some rate is computable from $W$. The learner can have domain exactly $\tr$.
+\end{theorem}
+\begin{proof}
+Take the consistent $B$ above with a computable bound $M_B$. At some $u\in X$ both labels occur. Apply $B$ to the two labeled singletons there to obtain computable $h_0,h_1$ disagreeing at $u$. Fix $v\ne u$. First run $B$ on the input. Modify its answer to $h_1$ only under the following conditions.
+\begin{itemize}
+\item The length has the form $m=2^{e+1}(2t+1)$ with $P(e,t)$ true.
+\item The first $k=e+2$ inputs are $u,v,\ldots,v$ in that order.
+\end{itemize}
+The representation of an even $m$ is unique, $m\ge k$ and $m>t$. On any i.i.d.\ law, the trigger pattern has probability at most $1/k$ because its $k$ placements of $u$ are disjoint and equiprobable. Given $W$, one can compute a bound by taking $M_B(a,2b)$, at least one, and increasing it beyond every trigger length with $k<2b$. There are only finitely many such indices, and membership in $W$ tells us which stages to wait for. This gives the upper bound by a union bound.
+
+For the reverse direction, fix $e\in W$ and let $t$ be its stage. Use the distribution labeled by $h_0$ putting mass $p=1/(2k)$ on $u$ and the rest on $v$. At the trigger length, the modified answer has error at least $p>1/(4k)$ on an event of probability
+\[
+ p(1-p)^{k-1}\ \ge\ p(1-(k-1)p)\ >\ 1/(4k).
+\]
+Consequently every rate satisfies $M(4k,4k)>m>t$. To decide whether an arbitrary $e$ belongs to $W$, simulate the enumeration through stage $M(4k,4k)$. This works even when $M$ is nonmonotone.
+\end{proof}
+
+In particular, the conversion in Theorem~\ref{th:main} may have to change the learner even for the two constant hypotheses on two points. In that example it can preserve totality by handling inconsistent samples separately.
+
+\section{What if learners have to be total?}\label{sec:total}
+
+In this section add the requirement that the learner halt on \emph{every} sample with a code for a member of $\HH$. Keep the realizable-distribution guarantee. This removes the freedom to search indefinitely on inconsistent inputs.
+
+\begin{proposition}\label{prop:decide}
+Suppose $\HH$ is properly realizably CPAC learnable under the original convention. It has a total proper realizable learner with a computable rate if and only if $\tr$ is decidable. More generally, for every total proper computable learner satisfying \eqref{eq:pac}, every rate for that learner computes $\tr$ given the learner program.
+\end{proposition}
+\begin{proof}
+For input $S$ of length $k$ use $m=M(k+1,2)+1$. Enumerate all $k^m$ position words. Run the total learner on each resulting sample, and evaluate each answer on $S$. Accept if any answer fits. Both levels of computation are total. Lemma~\ref{lem:hit} gives acceptance on $\tr$, while properness prevents acceptance elsewhere. Conversely, given a decision algorithm, run the learner of Theorem~\ref{th:main}(2) on positive instances and return a fixed computable member of $\HH$ on negative ones. Such a member exists because the partial learner halts on a realized singleton.
+\end{proof}
+
+One consequence is that with a total proper CPAC learner, realizability is decidable separately at each fixed length $k$. The number $M(k+1,2)$ can be hardwired for that length, even when the dependence on $k$ is ineffective.
+
+\begin{theorem}[Sharp low-dimensional separation]\label{th:stars}
+For each computably enumerable $W$ there is a decidable family $\HH_W$ of two-element supports with VC dimension one and Littlestone dimension two satisfying all of the following.
+\begin{enumerate}
+\item It has a total proper computable learner satisfying \eqref{eq:pac}, with a rate computable from $W$.
+\item For every such total learner, each of its rates computes $W$.
+\item Under the partial convention the class is properly realizably SCPAC learnable.
+\end{enumerate}
+In particular a noncomputable $W$ separates the two total notions. The upper bound in (1) works even for agnostic excess loss.
+\end{theorem}
+
+\paragraph{Construction.}
+Identify $X$ with $\N^2$ by a computable pairing. In block $e$, the marker is $(e,0)$ and the ordinary leaves are $(e,j)$ for $1\le j\le e+1$. If $P(e,t)$ holds there is also one special leaf $(e,e+2+t)$. For each allowed leaf include precisely the hypothesis with support
+\[
+                    \{(e,0),(e,j)\}.
+\]
+Testing whether a proposed finite support belongs to the family uses only a bounded stage test, since the special leaf specifies $t$. Each hypothesis is uniquely identified by its positive leaf. The construction adapts the use of a late additional hypothesis in \cite[Theorem 14]{DR}. Here each ordinary alternative adds one private positive point to a common marker.
+
+\paragraph{Dimensions and lower bound.}
+A marker varies, and no pair is shattered. Positivity at any leaf identifies at most one concept, and two different markers cannot both be positive. For Littlestone dimension, a complete binary mistake tree has an input at each internal node and every root-to-leaf labeling is realized. A leaf input at the root leaves at most one hypothesis on the positive branch. A marker at the root leaves a class on the positive branch in which every nonconstant test has a singleton positive side. Thus depth three is impossible. At depth two, use marker 1 at the root, its first ordinary leaf after a positive answer, and marker 0 after a negative answer. All four paths occur.
+
+Let $Q_e$ give the marker in block $e$ label one and all its ordinary leaves label zero. A hypothesis fits $Q_e$ exactly when it uses the special leaf of block $e$. Hence
+\[
+                       Q_e\in\mathcal S_{\HH_W}\quad\Longleftrightarrow\quad e\in W .
+\]
+Proposition~\ref{prop:decide} proves (2). A direct partial learner for (3) enumerates the decidable list of supports until one fits and uses Lemma~\ref{lem:vc}. If $e\notin W$ the sample $Q_e$ is minimally inconsistent, since omitting the marker permits a fresh block and omitting a leaf permits that leaf.
+
+\newpage
+\paragraph{Total learner.}
+For a sample of length $m$, call a block active if any coordinate from it appears. Form a finite list of candidates.
+\begin{itemize}
+\item Include the first ordinary leaf hypothesis of one fresh block.
+\item For every active block include all ordinary hypotheses, and include a special hypothesis if its stage $t$ is at most $m$ or its leaf occurs in the sample.
+\end{itemize}
+For the last test run $P$ on stages through $m$ and on the candidate stages read from observed coordinates. Take the first empirical minimizer in a fixed computable ordering of this list. The algorithm is total and proper and uses no oracle.
+
+Inactive blocks agree on the sample with the fresh candidate. Any omitted hypothesis in an active block $e$ has an unobserved special leaf of stage $t>m$. On the sample it predicts one only at the marker. Replacing it by the fresh hypothesis changes predictions only at the marker. Replacing it by any ordinary hypothesis of the same block changes predictions only at the corresponding leaf. The $e+2$ possible disagreement sets are disjoint. At least one replacement therefore costs at most $1/(e+2)$ in empirical loss. Thus the empirical excess is bounded by
+\begin{equation}\label{eq:slack}
+ \eta_m=\sup\big(\{1/(e+2):\exists t>m,\ P(e,t)\}\cup\{0\}\big).
+\end{equation}
+For $S=Q_e$ and $t>|Q_e|$ the best available candidate makes exactly one mistake, so the per-block estimate is sharp. The same conclusion holds for uniform repetitions while $m<t$.
+
+\paragraph{True loss.}
+Write $\widehat D$ for the empirical distribution on labeled points. For two hypotheses $h,g$ in this family their loss functions differ on at most eight labeled points, by at most one on each. Cauchy--Schwarz gives simultaneously for all such pairs
+\[
+ \big|(\err_D(h)-\err_D(g))-(\err_S(h)-\err_S(g))\big|
+       \le \sqrt{8}\,\|\widehat D-D\|_2 .
+\]
+By summing the variances of the empirical frequencies,
+$\E\|\widehat D-D\|_2^2=\sum_z D(z)(1-D(z))/m\le1/m$.
+Thus the displayed bound exceeds $1/(2a)$ with probability at most $32a^2/m$. For $m\ge32a^2 b$ and $\eta_m\le 1/(2a)$, comparison with each $g$ and then taking the infimum gives the desired guarantee. Using $W$, compute the maximum of $32a^2 b$ and the stages for $e\in W$ with $e+2<2a$. This gives a rate with the required upper degree and completes the proof of Theorem~\ref{th:stars}. \hfill$\square$
+
+\begin{proposition}\label{prop:min}
+No separation among total proper realizable learners is possible at VC dimension zero or at Littlestone dimension at most one.
+\end{proposition}
+\begin{proof}
+Assume total proper CPAC learnability. For finite classes, every hypothesis has a finite identifying sample, so Lemma~\ref{lem:hit} makes each one computable. A finite list then decides $\tr$. This includes VC dimension zero.
+
+For an infinite class of Littlestone dimension at most one, at each input some label is realized by at most one hypothesis. Otherwise both label branches admit two distinct hypotheses and could be split again, yielding a tree of depth two. Suppose every singleton and pair of positions in a sample is realizable. If a requested label isolates a unique member, pairwise feasibility forces this member to fit all positions. Otherwise each request rules out at most one member and the finite sample leaves a member available. The two fixed-length tests are decidable by the observation after Proposition~\ref{prop:decide}. Combining them decides $\tr$, so that proposition applies.
+\end{proof}
+
+\newpage
+\section{Verification scope}
+The accompanying Lean development uses Mathlib's partial recursive programs on natural numbers. A sample is a list of pairs of a natural number and a Boolean. The empty list is excluded from the trace. The formal proof starts from two finite counting tests implied by the PAC hypothesis. The first counts successful resamples with multiplicities at confidence $1/2$. The second uses accuracy $1/10$ on uniform populations of $2m+1$ indexed points and asks for success on a strict majority of words at one positive length $m$. For the second test the proof flips every unseen label while holding the training word fixed. In a shattered population the two opposite completions cannot both succeed. This gives a finite VC bound without assuming that bound as input.
+
+The theorem \code{Realizable.finite\_reduction} derives the exact-domain criterion of Theorem~\ref{th:main}(2) from these tests and proper partial computability. The program transformation itself is computable by \code{Realizable.translator}. The files also check the total-learner decision reduction, the marker construction's VC bound and the reduction from halting to its trace. The passage between arbitrary distributions and the finite tests, the VC upper bound, the degree claims and the additional positive and minimality results are proved in the text. The Python checks use integer counts and rational arithmetic on finite instances.
+
+\paragraph{Provenance.}
+This independent, AI-assisted manuscript was prepared with OpenAI Codex, including the arguments, exposition, code and checks. The source conference is the venue of the question. This manuscript has not undergone peer review.
+
+\begin{thebibliography}{9}
+\bibitem{DR}
+V. Delle Rose, A. Kozachinskiy, C. Rojas and T. Steifer.
+\href{https://proceedings.mlr.press/v195/delle-rose23a.html}{Find a witness or shatter: the landscape of computable PAC learning.}
+COLT 2023, PMLR \textbf{195}, 511--524.
+
+\bibitem{KK}
+D. Kattermann and L.~S. Krapp.
+\href{https://proceedings.mlr.press/v336/kattermann26a.html}{Recursively Enumerably Representable Classes and Computable Versions of the Fundamental Theorem of Statistical Learning.}
+COLT 2026, PMLR \textbf{336}, 3950--3969.
+\href{https://raw.githubusercontent.com/mlresearch/v336/main/assets/kattermann26a/kattermann26a.pdf\#page=9}{Remark 21, p.~3958}.
+
+\bibitem{KKv2}
+D. Kattermann and L.~S. Krapp.
+Same title. \href{https://arxiv.org/abs/2511.02644v2}{arXiv:2511.02644v2}, 30 June 2026.
+Remark 21 and Appendix C.
+
+\bibitem{Sauer}
+N. Sauer.
+\href{https://doi.org/10.1016/0097-3165(72)90019-2}{On the density of families of sets.}
+Journal of Combinatorial Theory, Series A \textbf{13} (1972), 145--147.
+\end{thebibliography}
+\end{document}

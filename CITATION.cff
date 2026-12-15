@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying preprint when using this work."
+title: "Proper realizable computable PAC learning"
+type: software
+version: 1.0.0
+authors:
+  - family-names: Wang
+    given-names: Yuanhongde
+    orcid: "https://orcid.org/0009-0002-0915-1481"
+license: MIT
+keywords:
+  - computable PAC learning
+  - sample complexity
+  - VC dimension
+  - Lean
+preferred-citation:
+  type: unpublished
+  title: "Proper realizable computable PAC learning"
+  authors:
+    - family-names: Wang
+      given-names: Yuanhongde
+      orcid: "https://orcid.org/0009-0002-0915-1481"
+  year: 2026
+  notes: "Independent AI-assisted preprint on Kattermann and Krapp, COLT 2026, Remark 21."
