@@ -1,5 +1,7 @@
 # Proper realizable computable PAC learning
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25554449.svg)](https://doi.org/10.5281/zenodo.25554449)
+
 Yuanhongde Wang · [ORCID 0009-0002-0915-1481](https://orcid.org/0009-0002-0915-1481) · cs.LG / cs.LO · 15 December 2026
 
 [Paper (PDF)](paper/main.pdf) · [LaTeX](paper/main.tex) · [Source problem](TARGET.md) · [Adversarial review](REVIEW.md) · [Lean transcript](lean/build.log) · [Exact checks](verify.log)
